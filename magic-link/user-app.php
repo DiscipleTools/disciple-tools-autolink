@@ -92,6 +92,13 @@ class Disciple_Tools_Autolink_Magic_User_App extends DT_Magic_Url_Base {
 			$this->functions->redirect_to_link();
 		}
 
+		// The key names one user, and this app runs as that user, so only that
+		// user's own session may open it. Anyone else signed in is sent to their
+		// own app, the same answer the REST calls give - see may_act_as().
+		if ( get_current_user_id() !== (int) $this->parts['post_id'] ) {
+			$this->functions->redirect_to_link();
+		}
+
 		// load if valid url
 		wp_set_current_user( $this->parts['post_id'] );
 		Disciple_Tools_Autolink_Actor::set_user( $this->parts['post_id'] );
