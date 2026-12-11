@@ -135,6 +135,8 @@ class Disciple_Tools_Autolink_Magic_User_App extends DT_Magic_Url_Base {
 		// attaches a coach to the owner's own session.
 		if ( ! $this->viewer_id ) {
 			$this->functions->add_session_leader();
+		} else {
+			Disciple_Tools_Autolink_Actor::sign_viewer_activity( $this->viewer_id );
 		}
 	}
 
