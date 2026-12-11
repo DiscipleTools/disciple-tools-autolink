@@ -66,6 +66,7 @@ class Disciple_Tools_Autolink_Actor {
 	public static function set_user( $user_id ) {
 		$user_id    = (int) $user_id;
 		$contact_id = $user_id ? Disciple_Tools_Users::get_contact_for_user( $user_id ) : 0;
+		$contact_id = is_wp_error( $contact_id ) ? 0 : $contact_id;
 
 		self::$current = new self( self::MODE_USER, $user_id, $contact_id ? (int) $contact_id : 0 );
 

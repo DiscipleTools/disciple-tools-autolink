@@ -395,7 +395,7 @@ class Disciple_Tools_Autolink_Magic_Functions {
 		}
 
 		$contact        = Disciple_Tools_Users::get_contact_for_user( get_current_user_id() );
-		$contact_record = $contact ? DT_Posts::get_post( 'contacts', $contact, true, false ) : null;
+		$contact_record = $contact && ! is_wp_error( $contact ) ? DT_Posts::get_post( 'contacts', $contact, true, false ) : null;
 		$leader         = DT_Posts::get_post( 'contacts', $leader_id, true, false );
 
 		if ( $contact_record && ! is_wp_error( $contact_record ) && ! is_wp_error( $leader )
