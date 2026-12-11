@@ -12,6 +12,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * below is deliberately identity free.
  */
 trait Disciple_Tools_Autolink_App_Routes {
+	/**
+	 * The magic link parts rest_permission() verified for this request.
+	 *
+	 * @var array
+	 */
+	private $rest_parts = [];
+
 	public $functions;
 	public $survey_controller;
 	public $app_controller;
@@ -300,6 +307,15 @@ trait Disciple_Tools_Autolink_App_Routes {
 	 * @return bool
 	 */
 	public function rest_permission( WP_REST_Request $request ) {
+		$this->rest_parts = [];
+
+		// The theme compares post ids as integers, so anything but digits could
+		// verify as one record and read as another.
+		$post_id = $request->get_param( 'parts' )['post_id'] ?? '';
+		if ( ! is_scalar( $post_id ) || ! ctype_digit( (string) $post_id ) ) {
+			return false;
+		}
+
 		$magic = new DT_Magic_URL( $this->root );
 		$parts = $magic->verify_rest_endpoint_permissions_on_post( $request, true );
 
@@ -311,7 +327,13 @@ trait Disciple_Tools_Autolink_App_Routes {
 			return false;
 		}
 
-		return Disciple_Tools_Autolink_Actor::may_act_as( $parts );
+		if ( ! Disciple_Tools_Autolink_Actor::may_act_as( $parts ) ) {
+			return false;
+		}
+
+		$this->rest_parts = $parts;
+
+		return true;
 	}
 
 	public function endpoint_post( WP_REST_Request $request ) {
@@ -325,7 +347,7 @@ trait Disciple_Tools_Autolink_App_Routes {
 		// The permission callback has already proved the caller holds this
 		// link's key, so the actor comes from the verified parts rather than
 		// from whatever session happens to be attached to the request.
-		$actor = $this->rest_actor( $params['parts'] );
+		$actor = $this->rest_actor( $this->rest_parts );
 
 		switch ( $params['action'] ) {
 			case 'tree':
@@ -362,7 +384,7 @@ trait Disciple_Tools_Autolink_App_Routes {
 			return new WP_Error( __METHOD__, 'Missing parameters', [ 'status' => 400 ] );
 		}
 
-		$this->rest_actor( dt_recursive_sanitize_array( $params['parts'] ) );
+		$this->rest_actor( $this->rest_parts );
 
 		switch ( $params['action'] ) {
 			case 'parent_group_field':
