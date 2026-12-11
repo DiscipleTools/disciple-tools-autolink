@@ -350,23 +350,32 @@ class Disciple_Tools_Autolink_Magic_Functions {
 	/**
 	 * Remember the leader whose share link was opened.
 	 *
-	 * On multisite the value is `{blog_id}:{leader_id}`. The root site of a
+	 * The cookie holds the share link's key, not the leader's contact ID, so a
+	 * leader can only be named by someone holding their link.
+	 *
+	 * On multisite the value is `{blog_id}:{share_key}`. The root site of a
 	 * subdirectory network scopes its cookie to `/`, which every other site
 	 * also receives, so the path alone can't keep sites apart.
 	 *
-	 * @param int $leader_id Contact ID of the leader on this site.
+	 * @param string $share_key Public key of the leader's share link on this site.
 	 */
-	public function set_session_leader( $leader_id ) {
-		$value = is_multisite() ? get_current_blog_id() . ':' . absint( $leader_id ) : absint( $leader_id );
+	public function set_session_leader( $share_key ) {
+		$value = is_multisite() ? get_current_blog_id() . ':' . $share_key : $share_key;
 
-		setcookie( 'dt_autolink_leader_id', $value, time() + ( 86400 * 30 ), $this->leader_cookie_path() );
+		setcookie( 'dt_autolink_leader_id', $value, [
+			'expires'  => time() + ( 86400 * 30 ),
+			'path'     => $this->leader_cookie_path(),
+			'secure'   => is_ssl(),
+			'httponly' => true,
+			'samesite' => 'Lax',
+		] );
 	}
 
 	/**
 	 * The leader remembered for this site, if any.
 	 *
 	 * On multisite a cookie set by another site, or one without a blog ID, is
-	 * ignored.
+	 * ignored. A key that no longer belongs to a share link names nobody.
 	 *
 	 * @return int Contact ID of the leader, or 0.
 	 */
@@ -376,16 +385,22 @@ class Disciple_Tools_Autolink_Magic_Functions {
 		}
 		$value = sanitize_text_field( wp_unslash( (string) $_COOKIE['dt_autolink_leader_id'] ) );
 
-		if ( ! is_multisite() ) {
-			return absint( $value );
+		if ( is_multisite() ) {
+			$parts = explode( ':', $value );
+			if ( count( $parts ) !== 2 || absint( $parts[0] ) !== get_current_blog_id() ) {
+				return 0;
+			}
+			$value = $parts[1];
 		}
 
-		$parts = explode( ':', $value );
-		if ( count( $parts ) !== 2 || absint( $parts[0] ) !== get_current_blog_id() ) {
+		if ( $value === '' || ! ctype_xdigit( $value ) ) {
 			return 0;
 		}
 
-		return absint( $parts[1] );
+		$magic     = new DT_Magic_URL( 'autolink' );
+		$leader_id = $magic->get_post_id( DT_Magic_URL::get_public_key_meta_key( 'autolink', 'share' ), $value );
+
+		return absint( $leader_id );
 	}
 
 	public function add_session_leader() {
@@ -414,7 +429,13 @@ class Disciple_Tools_Autolink_Magic_Functions {
 		}
 
 		unset( $_COOKIE['dt_autolink_leader_id'] );
-		setcookie( 'dt_autolink_leader_id', '', time() - 3600, $this->leader_cookie_path() );
+		setcookie( 'dt_autolink_leader_id', '', [
+			'expires'  => time() - 3600,
+			'path'     => $this->leader_cookie_path(),
+			'secure'   => is_ssl(),
+			'httponly' => true,
+			'samesite' => 'Lax',
+		] );
 	}
 
 	public function survey_completed() {
