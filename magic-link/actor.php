@@ -573,10 +573,9 @@ class Disciple_Tools_Autolink_Actor {
 	 * Verifying the key only proves which record a link belongs to. What that is
 	 * worth depends on the link:
 	 *
-	 * - `app`:     the user link is an address, not a credential. The page has
-	 *              always sent anyone not signed in to the login screen, so its
-	 *              REST calls ask the same - the session must be the user the key
-	 *              names.
+	 * - `app`:     the user link is an address, not a credential. The page
+	 *              sends anyone not signed in to the login screen, so its REST
+	 *              calls ask the same - see may_open_user_app().
 	 * - `contact`: the key is the credential, but only for a contact without a
 	 *              login, and only until it expires. One with a login resolves
 	 *              through `assigned_to` to everything their account holds, so
@@ -598,7 +597,7 @@ class Disciple_Tools_Autolink_Actor {
 
 		switch ( $parts['type'] ?? '' ) {
 			case 'app':
-				return is_user_logged_in() && get_current_user_id() === $post_id;
+				return self::may_open_user_app( $post_id );
 			case 'contact':
 				return ( new Disciple_Tools_Autolink_Settings() )->contacts_enabled()
 					&& ! self::contact_has_login( $post_id )
@@ -606,6 +605,44 @@ class Disciple_Tools_Autolink_Actor {
 			default:
 				return false;
 		}
+	}
+
+	/**
+	 * Whether the signed-in user may open a user's app.
+	 *
+	 * The owner may. So may someone who manages users and ranks at least as high
+	 * as the owner, on the ladder the theme uses for changing roles: an owner
+	 * with `manage_dt` needs a viewer with it, an administrator owner needs an
+	 * administrator viewer.
+	 *
+	 * @param int $user_id the user the app belongs to
+	 *
+	 * @return bool
+	 */
+	public static function may_open_user_app( $user_id ) {
+		$user_id = (int) $user_id;
+		$owner   = $user_id ? get_userdata( $user_id ) : false;
+
+		if ( ! $owner || ! is_user_logged_in() ) {
+			return false;
+		}
+
+		if ( get_current_user_id() === $user_id ) {
+			return true;
+		}
+
+		if ( ! current_user_can( 'list_users' ) && ! current_user_can( 'manage_dt' ) ) {
+			return false;
+		}
+
+		if ( user_can( $owner, 'manage_dt' ) && ! current_user_can( 'manage_dt' ) ) {
+			return false;
+		}
+
+		$owner_is_administrator = in_array( 'administrator', (array) $owner->roles, true )
+			|| ( is_multisite() && is_super_admin( $user_id ) );
+
+		return ! $owner_is_administrator || dt_is_administrator();
 	}
 
 	/**

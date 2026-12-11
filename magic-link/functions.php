@@ -97,7 +97,7 @@ class Disciple_Tools_Autolink_Magic_Functions {
 			[
 				'map_key'       => DT_Mapbox_API::get_key(),
 				'rest_base'     => esc_url( rest_url() ),
-				'nonce'         => wp_create_nonce( 'wp_rest' ),
+				'nonce'         => $this->rest_nonce(),
 				'show_training' => $this->training_enabled(),
 				'show_survey'   => $this->survey_enabled(),
 				'show_logout'   => $actor->can_logout(),
@@ -295,6 +295,31 @@ class Disciple_Tools_Autolink_Magic_Functions {
 	public function redirect_to_app() {
 		wp_redirect( $this->get_app_link() );
 		exit;
+	}
+
+	/**
+	 * A `wp_rest` nonce for the browser's own session.
+	 *
+	 * REST requests authenticate with the signed-in cookie, so when a user
+	 * manager has someone else's app open the nonce must be the viewer's, not
+	 * that of the owner the page runs as.
+	 *
+	 * @return string
+	 */
+	public function rest_nonce() {
+		$app       = self::app();
+		$viewer_id = $app instanceof Disciple_Tools_Autolink_Magic_User_App ? $app->viewer_id() : 0;
+
+		if ( ! $viewer_id ) {
+			return wp_create_nonce( 'wp_rest' );
+		}
+
+		$acting_id = get_current_user_id();
+		wp_set_current_user( $viewer_id );
+		$nonce = wp_create_nonce( 'wp_rest' );
+		wp_set_current_user( $acting_id );
+
+		return $nonce;
 	}
 
 	public function redirect_to_link() {
