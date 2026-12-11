@@ -37,7 +37,6 @@
                 ></dt-text>
                 <dt-text name="password"
                          placeholder="<?php esc_attr_e( 'Password', 'disciple-tools-autolink' ); ?>"
-                         value="<?php echo esc_attr( $password ); ?>"
                          type="password"
                          tabindex="2"
                          required></dt-text>

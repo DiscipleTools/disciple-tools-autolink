@@ -72,7 +72,8 @@ class Disciple_Tools_Autolink_Login_App extends DT_Magic_Url_Base
             add_filter( 'dt_magic_url_base_allowed_js', [ $this->functions, 'dt_magic_url_base_allowed_js' ], 10, 1 );
 
             add_filter( 'login_errors', [ $this, 'login_errors' ] );
-            remove_all_actions( 'wp_login_failed' );
+            // The theme's handler redirects failed logins to its own login page.
+            remove_action( 'wp_login_failed', 'dt_login_login_failed' );
 
             add_action( 'wp_enqueue_scripts', [ $this, 'wp_enqueue_scripts' ], 100 );
         }

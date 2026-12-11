@@ -116,7 +116,50 @@ class Disciple_Tools_Autolink_Settings {
 	public function training_videos_list(): array {
 		$videos = json_decode( (string) $this->get_option( 'disciple_tools_autolink_training_videos' ), true );
 
-		return is_array( $videos ) ? $videos : [];
+		return is_array( $videos ) ? self::kses_training_videos( $videos ) : [];
+	}
+
+	/**
+	 * Reduce each video's embed HTML to an iframe player.
+	 *
+	 * Embeds are shown to every app user, so they are held to the markup a video
+	 * player needs. Every value but the title is an embed (`embed` or a locale).
+	 *
+	 * @param array $videos
+	 *
+	 * @return array
+	 */
+	public static function kses_training_videos( array $videos ): array {
+		$allowed = [
+			'iframe' => [
+				'src'             => true,
+				'width'           => true,
+				'height'          => true,
+				'frameborder'     => true,
+				'allow'           => true,
+				'allowfullscreen' => true,
+				'title'           => true,
+				'loading'         => true,
+				'referrerpolicy'  => true,
+			],
+			'div'    => [
+				'style' => true,
+			],
+		];
+
+		return array_map( function ( $video ) use ( $allowed ) {
+			if ( ! is_array( $video ) ) {
+				return $video;
+			}
+
+			foreach ( $video as $key => $value ) {
+				if ( $key !== 'title' && is_string( $value ) ) {
+					$video[ $key ] = wp_kses( $value, $allowed );
+				}
+			}
+
+			return $video;
+		}, $videos );
 	}
 
 	/**

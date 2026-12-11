@@ -21,6 +21,8 @@ class Disciple_Tools_Autolink_Admin_Training_Controller extends Disciple_Tools_A
 			$error = esc_attr( __( 'Training videos could not be loaded. Resetting to default content.', 'disciple-tools-autolink' ) );
 		}
 
+		$training_videos = wp_json_encode( Disciple_Tools_Autolink_Settings::kses_training_videos( json_decode( $training_videos, true ) ) );
+
 		$training_videos_translations = [
 			'label'         => __( 'Training Videos', 'disciple-tools-autolink' ),
 			'title'         => __( 'Title', 'disciple-tools-autolink' ),
@@ -95,7 +97,8 @@ class Disciple_Tools_Autolink_Admin_Training_Controller extends Disciple_Tools_A
 			return;
 		}
 
-		//Don't sanitize the training videos because we are saving HTML.
+		//Don't text-sanitize the training videos because we are saving HTML;
+		//the embeds are filtered to an iframe player below.
 		//Strip control characters only - they break JSON decoding. Leave
 		//high bytes alone so non-ASCII titles survive the round trip.
 		// phpcs:ignore
@@ -104,6 +107,8 @@ class Disciple_Tools_Autolink_Admin_Training_Controller extends Disciple_Tools_A
 		if ( ! $this->validate_videos( $training_videos ) ) {
 			throw new Exception( esc_attr( __( 'Invalid training videos.', 'disciple-tools-autolink' ) ) );
 		}
+		$training_videos = wp_json_encode( Disciple_Tools_Autolink_Settings::kses_training_videos( json_decode( $training_videos, true ) ) );
+
 		update_option( 'disciple_tools_autolink_training_videos', $training_videos );
 	}
 }

@@ -18,7 +18,11 @@ class Disciple_Tools_Autolink_Login_Controller extends Disciple_Tools_Autolink_C
         $username = sanitize_text_field( wp_unslash( $_POST['username'] ?? '' ) );
         $password = sanitize_text_field( wp_unslash( $_POST['password'] ?? '' ) );
 
-        $user = wp_authenticate( $username, $password );
+        $user = wp_signon( [
+            'user_login'    => $username,
+            'user_password' => $password,
+            'remember'      => false,
+        ] );
 
         if ( is_wp_error( $user ) ) {
             //phpcs:ignore
@@ -29,10 +33,8 @@ class Disciple_Tools_Autolink_Login_Controller extends Disciple_Tools_Autolink_C
             //If the error links to lost password, inject the 3/3rds redirect
             $error = str_replace( '?action=lostpassword', '?action=lostpassword&amp;redirect_to=' . rawurlencode( $this->functions->get_link_url() ), $error );
 
-            return $this->show( [ 'error' => $error, 'username' => $username, 'password' => $password ] );
+            return $this->show( [ 'error' => $error, 'username' => $username ] );
         }
-
-        wp_set_auth_cookie( $user->ID );
 
         if ( ! $user ) {
             return $this->show( [ 'error' => esc_html_e( 'An unexpected error has occurred.', 'disciple-tools-autolink' ) ] );
@@ -53,7 +55,6 @@ class Disciple_Tools_Autolink_Login_Controller extends Disciple_Tools_Autolink_C
         $register_url = add_query_arg( 'action', 'register', $this->functions->get_link_url() );
         $form_action  = add_query_arg( 'action', 'login', $this->functions->get_link_url() );
         $username     = $params['username'] ?? '';
-        $password     = $params['password'] ?? '';
         $reset_url    = wp_lostpassword_url( $this->functions->get_link_url() );
         $error        = $params['error'] ?? '';
 

@@ -26,7 +26,6 @@ class Disciple_Tools_Autolink_Register_Controller extends Disciple_Tools_Autolin
                 'error' => 'Please fill out all fields.',
                 'username' => $username,
                 'email' => $email,
-                'password' => $password
             ] );
         }
 
@@ -35,7 +34,6 @@ class Disciple_Tools_Autolink_Register_Controller extends Disciple_Tools_Autolin
                 'error' => 'Passwords do not match',
                 'username' => $username,
                 'email' => $email,
-                'password' => $password
             ] );
         }
 
@@ -70,7 +68,6 @@ class Disciple_Tools_Autolink_Register_Controller extends Disciple_Tools_Autolin
         $error       = $params['error'] ?? '';
         $username    = $params['username'] ?? '';
         $email       = $params['email'] ?? '';
-        $password    = $params['password'] ?? '';
 
         include __DIR__ . '/../templates/register.php';
     }

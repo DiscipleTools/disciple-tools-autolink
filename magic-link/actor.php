@@ -38,6 +38,14 @@ class Disciple_Tools_Autolink_Actor {
 	 * @see name_activity()
 	 */
 	const ACTIVITY_PREFIX = 'autolink_contact_';
+
+	/**
+	 * Marks the activity log with the user manager who made a change while
+	 * viewing someone else's app.
+	 *
+	 * @see sign_viewer_activity()
+	 */
+	const VIEWER_ACTIVITY_PREFIX = 'autolink_viewer_';
 	private $allowed_groups_cache = null;
 	private $own_groups_cache = null;
 	private $related_contacts_cache = null;
@@ -58,6 +66,7 @@ class Disciple_Tools_Autolink_Actor {
 	public static function set_user( $user_id ) {
 		$user_id    = (int) $user_id;
 		$contact_id = $user_id ? Disciple_Tools_Users::get_contact_for_user( $user_id ) : 0;
+		$contact_id = is_wp_error( $contact_id ) ? 0 : $contact_id;
 
 		self::$current = new self( self::MODE_USER, $user_id, $contact_id ? (int) $contact_id : 0 );
 
@@ -751,6 +760,27 @@ class Disciple_Tools_Autolink_Actor {
 	}
 
 	/**
+	 * Record the viewer on activity the owner's session writes.
+	 *
+	 * The activity log stores the first key of the user's caps. Putting the
+	 * viewer first lets name_activity() name them; it is set on this request's
+	 * user object only, never saved, and the owner's roles still apply.
+	 *
+	 * @param int $viewer_id
+	 *
+	 * @return void
+	 */
+	public static function sign_viewer_activity( $viewer_id ) {
+		$user = wp_get_current_user();
+
+		if ( ! $user || ! $user->ID || ! $viewer_id ) {
+			return;
+		}
+
+		$user->caps = [ self::VIEWER_ACTIVITY_PREFIX . (int) $viewer_id => true ] + $user->caps;
+	}
+
+	/**
 	 * Name the contact behind an activity log entry.
 	 *
 	 * Filters `dt_format_post_activity`, so it reads on the record's own
@@ -766,6 +796,19 @@ class Disciple_Tools_Autolink_Actor {
 	 */
 	public static function name_activity( $activity, $row ) {
 		$caps = $row->user_caps ?? '';
+
+		if ( strpos( $caps, self::VIEWER_ACTIVITY_PREFIX ) === 0 ) {
+			$viewer_id = (int) substr( $caps, strlen( self::VIEWER_ACTIVITY_PREFIX ) );
+
+			$activity['name'] = sprintf(
+				/* translators: 1: the user manager who made the change, 2: the user whose app they had open. */
+				__( '%1$s (viewing as %2$s, via Autolink)', 'disciple-tools-autolink' ),
+				dt_get_user_display_name( $viewer_id ),
+				dt_get_user_display_name( (int) ( $row->user_id ?? 0 ) )
+			);
+
+			return $activity;
+		}
 
 		if ( strpos( $caps, self::ACTIVITY_PREFIX ) !== 0 ) {
 			return $activity;

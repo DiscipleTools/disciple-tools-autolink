@@ -97,7 +97,7 @@ class Disciple_Tools_Autolink_Magic_Contact_App extends DT_Magic_Url_Base
 
         // A cookie from another site on the network doesn't count, so this site's is still set.
         if ( !is_wp_error( $leader ) && !$this->functions->get_session_leader_id() ) {
-            $this->functions->set_session_leader( $leader['ID'] );
+            $this->functions->set_session_leader( $this->parts['public_key'] );
         }
 
         $this->functions->redirect_to_link();
