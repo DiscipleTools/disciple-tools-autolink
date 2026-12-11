@@ -92,7 +92,7 @@ class Disciple_Tools_Autolink_Genmap extends DT_Genmapper_Metrics_Chart_Base {
 				'name_key'           => $this->slug,
 				'root'               => esc_url_raw( rest_url() ),
 				'plugin_uri'         => $genmapper_plugin_url . '/includes',
-				'nonce'              => wp_create_nonce( 'wp_rest' ),
+				'nonce'              => Disciple_Tools_Autolink_Magic_Functions::instance()->rest_nonce(),
 				'current_user_login' => wp_get_current_user()->user_login,
 				'current_user_id'    => get_current_user_id(),
 				// The genmap's own endpoint lives outside the magic link

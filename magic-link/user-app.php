@@ -29,6 +29,7 @@ class Disciple_Tools_Autolink_Magic_User_App extends DT_Magic_Url_Base {
 	public $show_app_tile = false;
 	public $meta = [];
 	private $meta_key = 'autolink-app'; // Allows for instance specific data.
+	private $viewer_id = 0;
 
 	public function __construct() {
 		/**
@@ -92,6 +93,17 @@ class Disciple_Tools_Autolink_Magic_User_App extends DT_Magic_Url_Base {
 			$this->functions->redirect_to_link();
 		}
 
+		// The app runs as the user the key names, so only someone allowed to act
+		// as them may open it. Anyone else signed in is sent to their own app.
+		if ( ! Disciple_Tools_Autolink_Actor::may_open_user_app( $this->parts['post_id'] ) ) {
+			$this->functions->redirect_to_link();
+		}
+
+		if ( get_current_user_id() !== (int) $this->parts['post_id'] ) {
+			$this->viewer_id = get_current_user_id();
+			add_action( 'dt_blank_body', [ $this, 'viewing_as_banner' ], 5 );
+		}
+
 		// load if valid url
 		wp_set_current_user( $this->parts['post_id'] );
 		Disciple_Tools_Autolink_Actor::set_user( $this->parts['post_id'] );
@@ -118,7 +130,40 @@ class Disciple_Tools_Autolink_Magic_User_App extends DT_Magic_Url_Base {
 		wp_set_current_user( $this->parts['post_id'] );
 		Disciple_Tools_Autolink_Actor::set_user( $this->parts['post_id'] );
 		Disciple_Tools_Autolink_Magic_Functions::set_app( $this );
-		$this->functions->add_session_leader();
+
+		// The leader cookie belongs to whoever is at this browser, so it only
+		// attaches a coach to the owner's own session.
+		if ( ! $this->viewer_id ) {
+			$this->functions->add_session_leader();
+		}
+	}
+
+	/**
+	 * The signed-in user viewing someone else's app, or 0 when the owner is.
+	 *
+	 * @return int
+	 */
+	public function viewer_id() {
+		return $this->viewer_id;
+	}
+
+	/**
+	 * Tells a user manager whose app they are in, since everything they do here
+	 * acts on that user's records.
+	 */
+	public function viewing_as_banner() {
+		$owner_id = (int) $this->parts['post_id'];
+		?>
+		<div class="viewing-as" role="status">
+			<span>
+				<?php
+				/* translators: %s: name of the user whose app is open. */
+				echo esc_html( sprintf( __( 'Viewing as %s. Changes you make here change their records.', 'disciple-tools-autolink' ), dt_get_user_display_name( $owner_id ) ) );
+				?>
+			</span>
+			<a href="<?php echo esc_url( site_url( 'user-management/user/' . $owner_id ) ); ?>"><?php esc_html_e( 'Exit', 'disciple-tools-autolink' ); ?></a>
+		</div>
+		<?php
 	}
 
 	/**
