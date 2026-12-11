@@ -42,6 +42,46 @@ class Disciple_Tools_Autolink_Tree_Controller extends Disciple_Tools_Autolink_Co
 	}
 
 	/**
+	 * Whether a church is the given one or sits anywhere below it.
+	 *
+	 * @param int $ancestor_id
+	 * @param int $group_id
+	 *
+	 * @return bool
+	 */
+	private function is_within( $ancestor_id, $group_id ) {
+		global $wpdb;
+
+		$seen  = [];
+		$queue = [ $group_id ];
+
+		while ( $queue ) {
+			$id = array_shift( $queue );
+
+			if ( $id === $ancestor_id ) {
+				return true;
+			}
+
+			if ( isset( $seen[ $id ] ) ) {
+				continue;
+			}
+
+			$seen[ $id ] = true;
+
+			$parents = $wpdb->get_col( $wpdb->prepare(
+				"SELECT p2p_to FROM $wpdb->p2p WHERE p2p_from = %s AND p2p_type = 'groups_to_groups'",
+				$id
+			) );
+
+			foreach ( $parents as $parent_id ) {
+				$queue[] = (int) $parent_id;
+			}
+		}
+
+		return false;
+	}
+
+	/**
 	 * Re-parent a church in the tree.
 	 *
 	 * @param WP_REST_Request $request
@@ -70,6 +110,11 @@ class Disciple_Tools_Autolink_Tree_Controller extends Disciple_Tools_Autolink_Co
 
 		if ( $params['data']['new_parent'] != 'root' ) {
 			if ( ! $actor->can_edit_group( $params['data']['new_parent'] ) ) {
+				return 'reload';
+			}
+
+			// A church can't be moved under itself or anything below it.
+			if ( $this->is_within( (int) $params['data']['self'], (int) $params['data']['new_parent'] ) ) {
 				return 'reload';
 			}
 
