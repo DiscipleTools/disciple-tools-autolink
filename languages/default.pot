@@ -2,20 +2,20 @@
 # This file is distributed under the same license as the Disciple.Tools - Autolink plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Disciple.Tools - Autolink 1.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-autolink\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-09T12:07:27+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-11T10:47:31+00:00\n"
+"Project-Id-Version: Disciple.Tools - Autolink 1.2.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-autolink\n"
 "X-Domain: disciple-tools-autolink\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Author URI of the plugin
-#: disciple-tools-autolink.php
+#: disciple-tools-autolink.php:10
 msgid "https://www.eastwest.org/"
 msgstr ""
 
@@ -47,7 +47,7 @@ msgid "Edit Record"
 msgstr ""
 
 #: charts/groups-genmap.php:115
-#: controllers/admin-training.php:28
+#: controllers/admin-training.php:30
 msgid "Reset"
 msgstr ""
 
@@ -91,45 +91,45 @@ msgstr ""
 msgid "Training videos could not be loaded. Resetting to default content."
 msgstr ""
 
-#: controllers/admin-training.php:25
+#: controllers/admin-training.php:27
 #: controllers/admin.php:11
 msgid "Training Videos"
 msgstr ""
 
-#: controllers/admin-training.php:26
+#: controllers/admin-training.php:28
 msgid "Title"
 msgstr ""
 
-#: controllers/admin-training.php:27
+#: controllers/admin-training.php:29
 msgid "Embed"
 msgstr ""
 
-#: controllers/admin-training.php:29
+#: controllers/admin-training.php:31
 #: controllers/contacts.php:81
 msgid "Add"
 msgstr ""
 
-#: controllers/admin-training.php:30
+#: controllers/admin-training.php:32
 msgid "Remove"
 msgstr ""
 
-#: controllers/admin-training.php:31
+#: controllers/admin-training.php:33
 msgid "Are you sure you want to reset the training videos to default content?"
 msgstr ""
 
-#: controllers/admin-training.php:32
+#: controllers/admin-training.php:34
 msgid "Are you sure you want to remove this video?"
 msgstr ""
 
-#: controllers/admin-training.php:33
+#: controllers/admin-training.php:35
 msgid "Up"
 msgstr ""
 
-#: controllers/admin-training.php:34
+#: controllers/admin-training.php:36
 msgid "Down"
 msgstr ""
 
-#: controllers/admin-training.php:105
+#: controllers/admin-training.php:108
 msgid "Invalid training videos."
 msgstr ""
 
@@ -145,7 +145,7 @@ msgstr ""
 #: controllers/app.php:34
 #: controllers/controller.php:44
 #: magic-link/functions.php:132
-#: magic-link/functions.php:449
+#: magic-link/functions.php:495
 #, php-format
 msgid "My %s"
 msgstr ""
@@ -159,7 +159,7 @@ msgstr ""
 #: controllers/app.php:37
 #: controllers/contacts.php:43
 #: controllers/controller.php:56
-#: magic-link/functions.php:457
+#: magic-link/functions.php:503
 #, php-format
 msgid "View %s"
 msgstr ""
@@ -311,19 +311,19 @@ msgstr ""
 
 #: controllers/controller.php:35
 #: magic-link/functions.php:127
-#: magic-link/functions.php:442
+#: magic-link/functions.php:488
 msgid "Hello,"
 msgstr ""
 
 #: controllers/controller.php:38
 #: magic-link/functions.php:128
-#: magic-link/functions.php:445
+#: magic-link/functions.php:491
 msgid "Coached by"
 msgstr ""
 
 #: controllers/controller.php:39
 #: magic-link/functions.php:129
-#: magic-link/functions.php:446
+#: magic-link/functions.php:492
 msgid "My Link"
 msgstr ""
 
@@ -332,24 +332,24 @@ msgid "This is your own link. Save it so you can get back to this app."
 msgstr ""
 
 #: controllers/controller.php:42
-#: magic-link/functions.php:447
+#: magic-link/functions.php:493
 msgid "Copy this link and share it with people you are coaching."
 msgstr ""
 
 #. translators: %s: singular name of the group post type, e.g. "Church".
 #: controllers/controller.php:59
-#: magic-link/functions.php:460
+#: magic-link/functions.php:506
 #, php-format
 msgid "%s Health"
 msgstr ""
 
 #: controllers/controller.php:60
-#: magic-link/functions.php:461
+#: magic-link/functions.php:507
 msgid "Tree"
 msgstr ""
 
 #: controllers/controller.php:61
-#: magic-link/functions.php:462
+#: magic-link/functions.php:508
 msgid "GenMap"
 msgstr ""
 
@@ -362,7 +362,6 @@ msgstr ""
 msgid "Create a username and password so you are not relying on this link."
 msgstr ""
 
-#. translators: %s: the date and time a magic link stops working.
 #: controllers/controller.php:81
 #, php-format
 msgid "This link works until %s."
@@ -437,8 +436,8 @@ msgstr ""
 msgid "That language is not available."
 msgstr ""
 
-#: controllers/login.php:38
-#: controllers/register.php:56
+#: controllers/login.php:40
+#: controllers/register.php:54
 msgid "An unexpected error has occurred."
 msgstr ""
 
@@ -545,27 +544,31 @@ msgid "Please enter a valid email address."
 msgstr ""
 
 #: disciple-tools-autolink.php:197
-#: magic-link/actor.php:743
+#: magic-link/actor.php:823
 msgid "Autolink"
 msgstr ""
 
-#: magic-link/actor.php:661
+#: magic-link/actor.php:707
 msgid "No record to save the language to."
 msgstr ""
 
-#. translators: %s: the name of the contact who made the change.
-#: magic-link/actor.php:742
+#. translators: 1: the user manager who made the change, 2: the user whose app they had open.
+#: magic-link/actor.php:805
+#, php-format
+msgid "%1$s (viewing as %2$s, via Autolink)"
+msgstr ""
+
+#: magic-link/actor.php:822
 #, php-format
 msgid "%s (via Autolink)"
 msgstr ""
 
-#. translators: %s: the name of the contact who created the record.
-#: magic-link/actor.php:753
+#: magic-link/actor.php:833
 #, php-format
 msgid "Created through Autolink by %s"
 msgstr ""
 
-#: magic-link/actor.php:754
+#: magic-link/actor.php:834
 msgid "Created through Autolink"
 msgstr ""
 
@@ -609,18 +612,28 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: magic-link/functions.php:420
+#: magic-link/functions.php:466
 msgid "How many leaders are you coaching?"
 msgstr ""
 
 #. translators: %s: lowercased plural name of the group post type, e.g. "churches".
-#: magic-link/functions.php:425
+#: magic-link/functions.php:471
 #, php-format
 msgid "How many %s are you leading?"
 msgstr ""
 
-#: magic-link/login-app.php:153
+#: magic-link/login-app.php:154
 msgid "Error: Invalid username/password combination."
+msgstr ""
+
+#. translators: %s: name of the user whose app is open.
+#: magic-link/user-app.php:163
+#, php-format
+msgid "Viewing as %s. Changes you make here change their records."
+msgstr ""
+
+#: magic-link/user-app.php:166
+msgid "Exit"
 msgstr ""
 
 #: templates/genmap.php:6
@@ -631,16 +644,16 @@ msgstr ""
 msgid "Username or Email Address"
 msgstr ""
 
-#: templates/login.php:49
+#: templates/login.php:48
 msgid "Login"
 msgstr ""
 
+#: templates/login.php:54
 #: templates/login.php:55
-#: templates/login.php:56
 msgid "Create Account"
 msgstr ""
 
-#: templates/login.php:66
+#: templates/login.php:65
 msgid "Forgot Password?"
 msgstr ""
 
@@ -652,10 +665,10 @@ msgstr ""
 msgid "Autolink Home"
 msgstr ""
 
-#: templates/register.php:45
+#: templates/register.php:44
 msgid "Confirm Password"
 msgstr ""
 
-#: templates/register.php:53
+#: templates/register.php:52
 msgid "Register"
 msgstr ""
