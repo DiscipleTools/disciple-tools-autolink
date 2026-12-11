@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Disciple.Tools - Autolink 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "autolink\n"
-"POT-Creation-Date: 2026-11-09T12:07:27+00:00\n"
+"POT-Creation-Date: 2026-12-11T10:47:31+00:00\n"
 "PO-Revision-Date: 2026-09-25 11:47+0000\n"
 "Last-Translator: Jon W <translator@disciple.tools>\n"
 "Language-Team: Arabic <https://translate.disciple.tools/projects/disciple-"
@@ -20,7 +20,7 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
 #. Author URI of the plugin
-#: disciple-tools-autolink.php
+#: disciple-tools-autolink.php:10
 msgid "https://www.eastwest.org/"
 msgstr ""
 
@@ -53,7 +53,7 @@ msgstr "نعم"
 msgid "Edit Record"
 msgstr "تحرير السجل"
 
-#: charts/groups-genmap.php:115 controllers/admin-training.php:28
+#: charts/groups-genmap.php:115 controllers/admin-training.php:30
 msgid "Reset"
 msgstr "إعادة تعيين"
 
@@ -99,47 +99,47 @@ msgstr ""
 "تعذّر تحميل فيديوهات التدريب. تتم الآن إعادة التعيين إلى المحتوى الافتراضي."
 
 # Matches the Disciple.Tools theme translation (dt-assets/translation/ar.po).
-#: controllers/admin-training.php:25 controllers/admin.php:11
+#: controllers/admin-training.php:27 controllers/admin.php:11
 msgid "Training Videos"
 msgstr "فيديوهات التدريب"
 
 # Matches the Disciple.Tools theme translation (dt-assets/translation/ar.po).
-#: controllers/admin-training.php:26
+#: controllers/admin-training.php:28
 msgid "Title"
 msgstr "العنوان"
 
-#: controllers/admin-training.php:27
+#: controllers/admin-training.php:29
 msgid "Embed"
 msgstr "كود التضمين"
 
 # Matches the Disciple.Tools theme translation (dt-assets/translation/ar.po).
-#: controllers/admin-training.php:29 controllers/contacts.php:81
+#: controllers/admin-training.php:31 controllers/contacts.php:81
 msgid "Add"
 msgstr "إضافة"
 
 # Matches the Disciple.Tools theme translation (dt-assets/translation/ar.po).
-#: controllers/admin-training.php:30
+#: controllers/admin-training.php:32
 msgid "Remove"
 msgstr "إزالة"
 
-#: controllers/admin-training.php:31
+#: controllers/admin-training.php:33
 msgid "Are you sure you want to reset the training videos to default content?"
 msgstr ""
 "هل أنت متأكد أنك تريد إعادة تعيين فيديوهات التدريب إلى المحتوى الافتراضي؟"
 
-#: controllers/admin-training.php:32
+#: controllers/admin-training.php:34
 msgid "Are you sure you want to remove this video?"
 msgstr "هل أنت متأكد أنك تريد إزالة هذا الفيديو؟"
 
-#: controllers/admin-training.php:33
+#: controllers/admin-training.php:35
 msgid "Up"
 msgstr "أعلى"
 
-#: controllers/admin-training.php:34
+#: controllers/admin-training.php:36
 msgid "Down"
 msgstr "أسفل"
 
-#: controllers/admin-training.php:105
+#: controllers/admin-training.php:108
 msgid "Invalid training videos."
 msgstr "فيديوهات تدريب غير صالحة."
 
@@ -157,7 +157,7 @@ msgstr "الصفحة الرئيسية لـ Autolink"
 # impossible with a placeholder, so this uses the analytic form instead.
 #. translators: %s: plural name of the group post type, e.g. "Churches".
 #: controllers/app.php:34 controllers/controller.php:44
-#: magic-link/functions.php:132 magic-link/functions.php:449
+#: magic-link/functions.php:132 magic-link/functions.php:495
 #, php-format
 msgid "My %s"
 msgstr "%s الخاصة بي"
@@ -170,7 +170,7 @@ msgstr "تاريخ إنشاء الكنيسة"
 #. translators: %s: singular name of the group post type, e.g. "Church".
 #. translators: %s: singular name of the contact post type, e.g. "Contact".
 #: controllers/app.php:37 controllers/contacts.php:43
-#: controllers/controller.php:56 magic-link/functions.php:457
+#: controllers/controller.php:56 magic-link/functions.php:503
 #, php-format
 msgid "View %s"
 msgstr "عرض %s"
@@ -328,18 +328,18 @@ msgid "Member of %s"
 msgstr "عضو في %s"
 
 #: controllers/controller.php:35 magic-link/functions.php:127
-#: magic-link/functions.php:442
+#: magic-link/functions.php:488
 msgid "Hello,"
 msgstr "مرحبًا،"
 
 # Matches the Disciple.Tools theme translation (dt-assets/translation/ar.po).
 #: controllers/controller.php:38 magic-link/functions.php:128
-#: magic-link/functions.php:445
+#: magic-link/functions.php:491
 msgid "Coached by"
 msgstr "تم تدريبه من"
 
 #: controllers/controller.php:39 magic-link/functions.php:129
-#: magic-link/functions.php:446
+#: magic-link/functions.php:492
 msgid "My Link"
 msgstr "رابطي"
 
@@ -347,26 +347,26 @@ msgstr "رابطي"
 msgid "This is your own link. Save it so you can get back to this app."
 msgstr "هذا هو رابطك الخاص. احفظه لتتمكن من العودة إلى هذا التطبيق."
 
-#: controllers/controller.php:42 magic-link/functions.php:447
+#: controllers/controller.php:42 magic-link/functions.php:493
 msgid "Copy this link and share it with people you are coaching."
 msgstr "انسخ هذا الرابط وشاركه مع الأشخاص الذين تدرّبهم."
 
 # Placeholder moved to the end so the phrase reads as an idafa construction,
 # matching the theme's "Church Health" => "حالة الكنيسة".
 #. translators: %s: singular name of the group post type, e.g. "Church".
-#: controllers/controller.php:59 magic-link/functions.php:460
+#: controllers/controller.php:59 magic-link/functions.php:506
 #, php-format
 msgid "%s Health"
 msgstr "حالة %s"
 
 # Left without the definite article on purpose: this same translation is
 # interpolated as %2$s into "Move these to the %1$s %2$s ...".
-#: controllers/controller.php:60 magic-link/functions.php:461
+#: controllers/controller.php:60 magic-link/functions.php:507
 msgid "Tree"
 msgstr "شجرة"
 
 # The theme translates "Genmap" the same way.
-#: controllers/controller.php:61 magic-link/functions.php:462
+#: controllers/controller.php:61 magic-link/functions.php:508
 msgid "GenMap"
 msgstr "خريطة الأجيال"
 
@@ -378,7 +378,6 @@ msgstr "أمّن وصولك"
 msgid "Create a username and password so you are not relying on this link."
 msgstr "أنشئ اسم مستخدم وكلمة مرور حتى لا تعتمد على هذا الرابط."
 
-#. translators: %s: the date and time a magic link stops working.
 #: controllers/controller.php:81
 #, php-format
 msgid "This link works until %s."
@@ -459,7 +458,7 @@ msgstr "لم يتم تحديد أي لغة."
 msgid "That language is not available."
 msgstr "هذه اللغة غير متاحة."
 
-#: controllers/login.php:38 controllers/register.php:56
+#: controllers/login.php:40 controllers/register.php:54
 msgid "An unexpected error has occurred."
 msgstr "حدث خطأ غير متوقع."
 
@@ -577,27 +576,31 @@ msgstr "كلمتا المرور غير متطابقتين."
 msgid "Please enter a valid email address."
 msgstr "يرجى إدخال بريد إلكتروني صالح."
 
-#: disciple-tools-autolink.php:197 magic-link/actor.php:743
+#: disciple-tools-autolink.php:197 magic-link/actor.php:823
 msgid "Autolink"
 msgstr ""
 
-#: magic-link/actor.php:661
+#: magic-link/actor.php:707
 msgid "No record to save the language to."
 msgstr "لا يوجد سجل لحفظ اللغة فيه."
 
-#. translators: %s: the name of the contact who made the change.
-#: magic-link/actor.php:742
+#. translators: 1: the user manager who made the change, 2: the user whose app they had open.
+#: magic-link/actor.php:805
+#, php-format
+msgid "%1$s (viewing as %2$s, via Autolink)"
+msgstr ""
+
+#: magic-link/actor.php:822
 #, php-format
 msgid "%s (via Autolink)"
 msgstr ""
 
-#. translators: %s: the name of the contact who created the record.
-#: magic-link/actor.php:753
+#: magic-link/actor.php:833
 #, php-format
 msgid "Created through Autolink by %s"
 msgstr ""
 
-#: magic-link/actor.php:754
+#: magic-link/actor.php:834
 #, fuzzy
 #| msgid "Back to AutoLink"
 msgid "Created through Autolink"
@@ -649,19 +652,29 @@ msgstr "روابط لمن تدرّبهم"
 msgid "Close"
 msgstr "غلق"
 
-#: magic-link/functions.php:420
+#: magic-link/functions.php:466
 msgid "How many leaders are you coaching?"
 msgstr "كم عدد القادة الذين تدرّبهم؟"
 
 #. translators: %s: lowercased plural name of the group post type, e.g. "churches".
-#: magic-link/functions.php:425
+#: magic-link/functions.php:471
 #, php-format
 msgid "How many %s are you leading?"
 msgstr "كم عدد %s التي تقودها؟"
 
-#: magic-link/login-app.php:153
+#: magic-link/login-app.php:154
 msgid "Error: Invalid username/password combination."
 msgstr "خطأ: اسم المستخدم أو كلمة المرور غير صحيحة."
+
+#. translators: %s: name of the user whose app is open.
+#: magic-link/user-app.php:163
+#, php-format
+msgid "Viewing as %s. Changes you make here change their records."
+msgstr ""
+
+#: magic-link/user-app.php:166
+msgid "Exit"
+msgstr ""
 
 #: templates/genmap.php:6
 msgid "Group Generation Map"
@@ -672,15 +685,15 @@ msgid "Username or Email Address"
 msgstr "اسم المستخدم أو البريد الإلكتروني"
 
 # Matches the Disciple.Tools theme translation (dt-assets/translation/ar.po).
-#: templates/login.php:49
+#: templates/login.php:48
 msgid "Login"
 msgstr "تسجيل الدخول"
 
-#: templates/login.php:55 templates/login.php:56
+#: templates/login.php:54 templates/login.php:55
 msgid "Create Account"
 msgstr "إنشاء حساب"
 
-#: templates/login.php:66
+#: templates/login.php:65
 msgid "Forgot Password?"
 msgstr "هل نسيت كلمة المرور؟"
 
@@ -692,11 +705,11 @@ msgstr "مدعوم بواسطة"
 msgid "Autolink Home"
 msgstr "الصفحة الرئيسية لـ Autolink"
 
-#: templates/register.php:45
+#: templates/register.php:44
 msgid "Confirm Password"
 msgstr "تأكيد كلمة المرور"
 
 # Matches the Disciple.Tools theme translation (dt-assets/translation/ar.po).
-#: templates/register.php:53
+#: templates/register.php:52
 msgid "Register"
 msgstr "تسجيل"

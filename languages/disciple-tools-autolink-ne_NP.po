@@ -3,10 +3,11 @@ msgstr ""
 "Project-Id-Version: Disciple.Tools - Autolink\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-"
 "autolink\n"
-"POT-Creation-Date: 2026-11-09T12:07:27+00:00\n"
+"POT-Creation-Date: 2026-12-11T10:47:31+00:00\n"
 "PO-Revision-Date: 2023-08-16 17:52-0500\n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Nepali <https://translate.disciple.tools/projects/disciple-"
+"tools/disciple-tools-autolink/ne_NP/>\n"
 "Language: ne_NP\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -26,7 +27,7 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-3: *.js\n"
 
 #. Author URI of the plugin
-#: disciple-tools-autolink.php
+#: disciple-tools-autolink.php:10
 msgid "https://www.eastwest.org/"
 msgstr "https://www.eastwest.org/"
 
@@ -55,7 +56,7 @@ msgstr "ठिक छ"
 msgid "Edit Record"
 msgstr "रेकर्ड सम्पादन गर्नुहोस्"
 
-#: charts/groups-genmap.php:115 controllers/admin-training.php:28
+#: charts/groups-genmap.php:115 controllers/admin-training.php:30
 msgid "Reset"
 msgstr "रिसेट गर्नुहोस्"
 
@@ -100,46 +101,46 @@ msgstr ""
 msgid "Training videos could not be loaded. Resetting to default content."
 msgstr ""
 
-#: controllers/admin-training.php:25 controllers/admin.php:11
+#: controllers/admin-training.php:27 controllers/admin.php:11
 msgid "Training Videos"
 msgstr ""
 
-#: controllers/admin-training.php:26
+#: controllers/admin-training.php:28
 msgid "Title"
 msgstr ""
 
-#: controllers/admin-training.php:27
+#: controllers/admin-training.php:29
 msgid "Embed"
 msgstr ""
 
-#: controllers/admin-training.php:29 controllers/contacts.php:81
+#: controllers/admin-training.php:31 controllers/contacts.php:81
 #, fuzzy
 msgid "Add"
 msgstr "थप्नुहोस्"
 
-#: controllers/admin-training.php:30
+#: controllers/admin-training.php:32
 msgid "Remove"
 msgstr ""
 
-#: controllers/admin-training.php:31
+#: controllers/admin-training.php:33
 #, fuzzy
 msgid "Are you sure you want to reset the training videos to default content?"
 msgstr "तपाईँ यसलाई मेट्न निश्चित हुनुहुन्छ ? "
 
-#: controllers/admin-training.php:32
+#: controllers/admin-training.php:34
 #, fuzzy
 msgid "Are you sure you want to remove this video?"
 msgstr "तपाईँ यसलाई मेट्न निश्चित हुनुहुन्छ ? "
 
-#: controllers/admin-training.php:33
+#: controllers/admin-training.php:35
 msgid "Up"
 msgstr ""
 
-#: controllers/admin-training.php:34
+#: controllers/admin-training.php:36
 msgid "Down"
 msgstr ""
 
-#: controllers/admin-training.php:105
+#: controllers/admin-training.php:108
 #, fuzzy
 msgid "Invalid training videos."
 msgstr "अवैध समूह नेस्टिङ."
@@ -156,7 +157,7 @@ msgstr "गृह स्वत: लिङ्क गर्नुहोस्"
 
 #. translators: %s: plural name of the group post type, e.g. "Churches".
 #: controllers/app.php:34 controllers/controller.php:44
-#: magic-link/functions.php:132 magic-link/functions.php:449
+#: magic-link/functions.php:132 magic-link/functions.php:495
 #, php-format
 msgid "My %s"
 msgstr "मेरा %s"
@@ -168,7 +169,7 @@ msgstr "चर्च को रूख"
 #. translators: %s: singular name of the group post type, e.g. "Church".
 #. translators: %s: singular name of the contact post type, e.g. "Contact".
 #: controllers/app.php:37 controllers/contacts.php:43
-#: controllers/controller.php:56 magic-link/functions.php:457
+#: controllers/controller.php:56 magic-link/functions.php:503
 #, php-format
 msgid "View %s"
 msgstr "दृश्य %s"
@@ -321,17 +322,17 @@ msgid "Member of %s"
 msgstr ""
 
 #: controllers/controller.php:35 magic-link/functions.php:127
-#: magic-link/functions.php:442
+#: magic-link/functions.php:488
 msgid "Hello,"
 msgstr "नमस्ते,"
 
 #: controllers/controller.php:38 magic-link/functions.php:128
-#: magic-link/functions.php:445
+#: magic-link/functions.php:491
 msgid "Coached by"
 msgstr "द्वारा प्रशिक्षित"
 
 #: controllers/controller.php:39 magic-link/functions.php:129
-#: magic-link/functions.php:446
+#: magic-link/functions.php:492
 msgid "My Link"
 msgstr "मेरो लिङ्क"
 
@@ -339,23 +340,23 @@ msgstr "मेरो लिङ्क"
 msgid "This is your own link. Save it so you can get back to this app."
 msgstr ""
 
-#: controllers/controller.php:42 magic-link/functions.php:447
+#: controllers/controller.php:42 magic-link/functions.php:493
 msgid "Copy this link and share it with people you are coaching."
 msgstr ""
 "यो लिङ्क प्रतिलिपि बनाउनुहोस् र यसलाई तपाईंले प्रशिक्षण दिइरहनुभएको व्यक्तिहरूसँग साझेदारी "
 "गर्नुहोस."
 
 #. translators: %s: singular name of the group post type, e.g. "Church".
-#: controllers/controller.php:59 magic-link/functions.php:460
+#: controllers/controller.php:59 magic-link/functions.php:506
 #, php-format
 msgid "%s Health"
 msgstr "%s स्वास्थ्य"
 
-#: controllers/controller.php:60 magic-link/functions.php:461
+#: controllers/controller.php:60 magic-link/functions.php:507
 msgid "Tree"
 msgstr "रूख"
 
-#: controllers/controller.php:61 magic-link/functions.php:462
+#: controllers/controller.php:61 magic-link/functions.php:508
 msgid "GenMap"
 msgstr "चर्च को रूख"
 
@@ -367,7 +368,6 @@ msgstr ""
 msgid "Create a username and password so you are not relying on this link."
 msgstr ""
 
-#. translators: %s: the date and time a magic link stops working.
 #: controllers/controller.php:81
 #, php-format
 msgid "This link works until %s."
@@ -442,7 +442,7 @@ msgstr ""
 msgid "That language is not available."
 msgstr ""
 
-#: controllers/login.php:38 controllers/register.php:56
+#: controllers/login.php:40 controllers/register.php:54
 msgid "An unexpected error has occurred."
 msgstr "एउटा अनपेक्षित त्रुटि उत्पन्न भएको छ."
 
@@ -552,28 +552,32 @@ msgstr ""
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: disciple-tools-autolink.php:197 magic-link/actor.php:743
+#: disciple-tools-autolink.php:197 magic-link/actor.php:823
 #, fuzzy
 msgid "Autolink"
 msgstr "गृह स्वत: लिङ्क गर्नुहोस्"
 
-#: magic-link/actor.php:661
+#: magic-link/actor.php:707
 msgid "No record to save the language to."
 msgstr ""
 
-#. translators: %s: the name of the contact who made the change.
-#: magic-link/actor.php:742
+#. translators: 1: the user manager who made the change, 2: the user whose app they had open.
+#: magic-link/actor.php:805
+#, fuzzy, php-format
+msgid "%1$s (viewing as %2$s, via Autolink)"
+msgstr "गृह स्वत: लिङ्क गर्नुहोस्"
+
+#: magic-link/actor.php:822
 #, fuzzy, php-format
 msgid "%s (via Autolink)"
 msgstr "गृह स्वत: लिङ्क गर्नुहोस्"
 
-#. translators: %s: the name of the contact who created the record.
-#: magic-link/actor.php:753
+#: magic-link/actor.php:833
 #, php-format
 msgid "Created through Autolink by %s"
 msgstr ""
 
-#: magic-link/actor.php:754
+#: magic-link/actor.php:834
 #, fuzzy
 #| msgid "Back to AutoLink"
 msgid "Created through Autolink"
@@ -619,19 +623,29 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: magic-link/functions.php:420
+#: magic-link/functions.php:466
 msgid "How many leaders are you coaching?"
 msgstr "तपाईं कति जना नेतालाई प्रशिक्षण दिइरहनुभएको छ?"
 
 #. translators: %s: lowercased plural name of the group post type, e.g. "churches".
-#: magic-link/functions.php:425
+#: magic-link/functions.php:471
 #, php-format
 msgid "How many %s are you leading?"
 msgstr "कति धेरै %s के तपाईं नेतृत्व गर्दै हुनुहुन्छ?"
 
-#: magic-link/login-app.php:153
+#: magic-link/login-app.php:154
 msgid "Error: Invalid username/password combination."
 msgstr "त्रुटि: अवैध प्रयोगकर्ता नाम/पासवर्ड संयोजन."
+
+#. translators: %s: name of the user whose app is open.
+#: magic-link/user-app.php:163
+#, php-format
+msgid "Viewing as %s. Changes you make here change their records."
+msgstr ""
+
+#: magic-link/user-app.php:166
+msgid "Exit"
+msgstr ""
 
 #: templates/genmap.php:6
 msgid "Group Generation Map"
@@ -641,15 +655,15 @@ msgstr "समूह उत्पादन मानचित्र"
 msgid "Username or Email Address"
 msgstr "प्रयोगकर्ता नाम वा इमेल ठेगाना"
 
-#: templates/login.php:49
+#: templates/login.php:48
 msgid "Login"
 msgstr "लग - इन"
 
-#: templates/login.php:55 templates/login.php:56
+#: templates/login.php:54 templates/login.php:55
 msgid "Create Account"
 msgstr "खाता सिर्जना गर्नुहोस्"
 
-#: templates/login.php:66
+#: templates/login.php:65
 msgid "Forgot Password?"
 msgstr "पासवर्ड बिर्सनुभयो?"
 
@@ -661,11 +675,11 @@ msgstr "यसबाट पावर गरिएको"
 msgid "Autolink Home"
 msgstr "गृह स्वत: लिङ्क गर्नुहोस्"
 
-#: templates/register.php:45
+#: templates/register.php:44
 msgid "Confirm Password"
 msgstr "पासवर्ड पुष्टि गर्नुहोस्"
 
-#: templates/register.php:53
+#: templates/register.php:52
 msgid "Register"
 msgstr "दर्ता गर्नुहोस्"
 
