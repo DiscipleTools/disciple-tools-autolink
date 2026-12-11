@@ -103,9 +103,7 @@ trait Disciple_Tools_Autolink_App_Routes {
 			return $authorized;
 		}
 
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
-
-		if ( strpos( $uri, 'dt/v1/autolink/group-tree' ) === false ) {
+		if ( dt_get_rest_route() !== '/dt/v1/autolink/group-tree' ) {
 			return $authorized;
 		}
 
