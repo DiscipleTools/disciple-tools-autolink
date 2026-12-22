@@ -422,7 +422,7 @@ class Disciple_Tools_Autolink_Magic_Functions {
 					],
 					"force_values" => false
 				],
-				'assigned_to' => (string) $leader['corresponds_to_user']
+				'assigned_to' => (string) ( $leader['corresponds_to_user'] ?? '' )
 			];
 
 			DT_Posts::update_post( 'contacts', $contact, $fields, true, false );

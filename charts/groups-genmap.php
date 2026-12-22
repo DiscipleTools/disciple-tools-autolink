@@ -238,7 +238,7 @@ class Disciple_Tools_Autolink_Genmap extends DT_Genmapper_Metrics_Chart_Base {
 			return $groups;
 		}
 
-		if ( ! empty( $params["node"] && $params["node"] != "null" ) ) {
+		if ( ! empty( $params["node"] ) && $params["node"] != "null" ) {
 			$node = [];
 			foreach ( $groups as $group ) {
 				if ( $group["id"] === $params["node"] ) {

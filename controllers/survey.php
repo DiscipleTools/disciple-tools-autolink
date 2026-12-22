@@ -39,7 +39,7 @@ class Disciple_Tools_Autolink_Survey_Controller extends Disciple_Tools_Autolink_
         $page          = (int) sanitize_text_field( wp_unslash( $_GET['paged'] ?? 0 ) );
         $question      = $survey[ $page ] ?? null;
         $next_page     = $page + 1;
-        $question_name = $question['name'];
+        $question_name = $question['name'] ?? '';
         $nonce         = sanitize_key( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
         $verify_nonce  = $nonce && wp_verify_nonce( $nonce, 'dt_autolink_survey' );
         $contact_id    = $this->actor()->contact_id();
